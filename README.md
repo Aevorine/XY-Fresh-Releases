@@ -1,36 +1,24 @@
-# XY Fresh · Releases
+# XY Fresh · v1.4.0
 
-> 只放发布产物与简介，源码不在此仓库。
+YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，折叠相似长帖。支持导入设置与已看记录。可见新内容取决于平台提供的候选。
 
-**XY Fresh** 是适用于 Chrome、Edge、Firefox 的浏览器扩展：让 YouTube 每次显示没看过的新内容，让 X 不再同质化，支持配置一键导入。
+**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.0/xy-fresh-1.4.0-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.0)
 
-## 下载哪个
-| 浏览器 | 文件 |
+## 安装
+
+推荐使用完整安装包。解压 `xy-fresh-1.4.0-windows.zip` 后双击 `Install-All.cmd`。仅装单个浏览器时，双击同目录的 `XY-Fresh.cmd` 选择浏览器。安装程序优先使用随包提供的两份压缩包，校验SHA-256和版本，写入当前用户目录，登记本机更新组件。浏览器开启时后台检查新版。若Windows不允许创建计划任务，关闭浏览器期间不会定时更新。
+
+| 首次在浏览器确认 | 选择安装程序准备的目录 |
 |---|---|
-| Chrome / Edge | `xy-fresh-1.3.1-chromium.zip` |
-| Firefox | `xy-fresh-1.3.1-firefox.zip` |
-| 机器可读版本信息 | `update.json` |
+| Chrome打开 `chrome://extensions`，启用开发者模式，加载已解压的扩展程序 | `%LOCALAPPDATA%\XYFresh\chrome` |
+| Edge打开 `edge://extensions`，启用开发人员模式，加载解压缩的扩展 | `%LOCALAPPDATA%\XYFresh\edge` |
+| Firefox打开 `about:debugging#/runtime/this-firefox`，临时载入附加组件 | `%LOCALAPPDATA%\XYFresh\firefox\manifest.json`，重启Firefox需重新载入 |
 
-## 安装（三步）
-1. 解压对应 zip 到固定文件夹（里面能看到 `manifest.json`）。
-2. Chrome 打开 `chrome://extensions`，Edge 打开 `edge://extensions`，开启开发者/开发人员模式，「加载已解压的扩展程序」选择该文件夹。
-3. Firefox 打开 `about:debugging#/runtime/this-firefox`，「临时载入附加组件」选择文件夹里的 `manifest.json`（永久安装需 AMO 签名）。
-4. Windows 一键安装：双击 `XY-Fresh.cmd`（图形控制台：选浏览器 → 一键安装）；之后更新全自动。
-
-## 功能
-- **YouTube**：只在首页过滤并保底12条可见；每次打开/刷新自动切到不同类别；卡片「不喜欢」一键永久屏蔽（或 Alt+Shift+D）；隐藏看过的、已观看、Shorts；注入「新鲜内容」探索专区；快捷键 Alt+Shift+R 换一批 / Alt+Shift+H 显示已隐藏。
-- **X**：自动切到「正在关注」时间线；隐藏看过的推文；作者配额与冷却窗；隐藏转帖、推广、回复；「换换口味」话题条（美女、女性花样滑冰等，可自定义）；新内容不足自动加载更多。
-- **一键导入导出**：三个预设（均衡推荐 / 只看新内容 / 极简）、文件一键导入、分享码（`XYF1:` 开头）一键导入，可同时合并已看记录。
-- **全自动更新**：统一控制台 `XY-Fresh.ps1`（图形界面选浏览器 → 一键安装/更新/修复/查看/卸载）；扩展发现新版后通过本机更新组件自动下载、校验、替换并自重启，无需手动操作。
-- **隐私**：零遥测、无第三方请求、只保存内容 ID 不存标题；权限为 `storage`、`alarms`、`nativeMessaging` 与两个站点及只读更新地址。
-- **性能**：同步决策 p95 远低于 100ms（200 条实测约 0.3ms）。
-
-## 更新日志
-## XY Fresh v1.3.1
-
-- 修复：浏览器安装包 zip 里之前只有扩展文件，解压后找不到 `XY-Fresh.cmd` / `XY-Fresh.ps1`（控制台脚本是 Release 页的另外两个独立资产），按指南「解压后目录里有脚本」操作会扑空。现在 Chromium 与 Firefox 两个 zip 根目录都直接附带 `XY-Fresh.cmd`、`XY-Fresh.ps1`、`INSTALL.md`：下载一个 zip → 解压 → 双击 `XY-Fresh.cmd` 即可打开控制台一键安装/更新，或按 INSTALL.md 手动加载扩展。
-- 提示：不要直接双击 `XY-Fresh.ps1`（Windows 默认会用记事本打开 .ps1），请双击 `XY-Fresh.cmd`。
+首次加载后刷新已打开的网站。弹窗「导入导出」可导入预设、文件和分享码。旧版升级会保留当前设置，可点「一键优化」关闭旧视频回填。需要主动更新时点「数据与更新 → 下载更新」。组件使用PowerShell下载，无需IDM。仅手动解压浏览器包、没有运行安装程序的用户，请先用完整安装包注册组件，再加载上表目录。
 
 
-## 版本策略
-每个仓库只保留最近 2 个 Release，更早的版本会被自动删除。
+## 本版变化
+
+- YouTube默认不回填已看内容，探索专区最多跨三个主题补充。回填项单独标记。
+- X增加相似长帖折叠，主动换批优先加载新帖，不整页刷新。
+- 导入配置和已看记录一次保存。Windows下载更新避免浏览器下载器，合并并发请求，确认磁盘版本再重载。
