@@ -1,23 +1,23 @@
 {
   "name": "XY Fresh",
-  "version": "1.4.5",
-  "releasedAt": "2026-12-23T16:42:46.516Z",
-  "notes": "- 修复 X 话题搜索内容质量差：默认话题不再直接搜原始宽泛词，而是内置精选 X 搜索式并按热门（Top）排序——「美女」限定写真/摄影/插画/穿搭/模特等正向词，`min_faves:50` 过滤低互动；「女性花样滑冰」映射为花滑/女单/女子/女选手/冰舞等常用说法，`min_faves:10`；两者都排除回复、纯链接、纯转帖（`-filter:replies -filter:links -filter:retweets`），显著减少营销号、机器人、无关内容。\n- 其他自定义话题默认附加「非回复、非纯链接、非纯转帖」过滤；弹窗话题框改为每行一个，支持「显示名 | X搜索词」覆盖任意话题的搜索式（上限放宽到 160 字），保存后话题条显示显示名、悬停提示实际搜索词。\n- 仍只在手动操作时做 X 正常站内搜索跳转，限速 2.5 秒/次、10 分钟最多 6 次，不调用 X API、不自动点赞关注发帖；话题搜索页话题条高亮、同标签轮换、回首页不变。\n- 测试：AC-05g、AC-X15a～d 改为校验精选搜索式；新增 AC-X15e 自定义「显示名 | 搜索词」；Chromium e2e 63/63。",
+  "version": "1.4.6",
+  "releasedAt": "2026-12-23T16:49:00.962Z",
+  "notes": "- X 六个默认话题全部启用精选搜索式，修复换到「摄影」等话题时内容差：每个话题限定正向相关词、只保留含图片/视频的帖子（`filter:media`，科技除外）、设置最低点赞数，并排除回复、纯链接、纯转帖；美女/摄影额外排除 AI 生成绘画。\n  - 美女：写真/摄影/穿搭/时尚/古风/妆容 + `filter:media min_faves:100`\n  - 女性花样滑冰：花滑/女单/女子/女选手/冰舞 + `filter:media min_faves:30`\n  - 科技：科技/人工智能/数码/芯片/机器人 + `min_faves:100`\n  - 摄影：作品/实拍/相机/胶片/风光/人像 + `filter:media min_faves:50`\n  - 美食：探店/做法/食谱/烘焙/家常菜 + `filter:media min_faves:50`\n  - 旅行：攻略/风景/打卡/自驾/人文 + `filter:media min_faves:50`\n- 仍按热门（Top）排序、仅在手动操作时限速跳转（2.5 秒 1 次、10 分钟 6 次），不调用 X API、不自动点赞关注；弹窗可在每行写「显示名 | X搜索词」自行收紧或放宽。\n- 测试：AC-05g 校验六个内置搜索式（含摄影、女性花样滑冰的媒体与点赞门槛），AC-X15a/c 更新为新媒体/点赞阈值；Chromium e2e 63/63。",
   "assets": {
     "chromium": {
-      "file": "xy-fresh-1.4.5-chromium.zip",
-      "size": 90843,
-      "sha256": "1fbed054332bba617b352ece2d9bfbce8ba1d15e046d3d7688e4c7484d11fca6"
+      "file": "xy-fresh-1.4.6-chromium.zip",
+      "size": 91174,
+      "sha256": "70e46dc88b3a8d196296fdc807ccc67cd4ba8bdbae350f629105ce29fad1ba51"
     },
     "firefox": {
-      "file": "xy-fresh-1.4.5-firefox.zip",
-      "size": 90623,
-      "sha256": "7d52e953dd5c606aa4bfea93a6b85d849f8dda961496386fb3f0a9702cdb5896"
+      "file": "xy-fresh-1.4.6-firefox.zip",
+      "size": 90954,
+      "sha256": "f0d939c6e6c05501c5063413273f01edfcbc124748f83add3b9d13824ee8313b"
     },
     "windows": {
-      "file": "xy-fresh-1.4.5-windows.zip",
-      "size": 197422,
-      "sha256": "bd91a39ff13a83597e034de57408ec7b7b19879f9f844ac2cf44d96c37d36383"
+      "file": "xy-fresh-1.4.6-windows.zip",
+      "size": 198130,
+      "sha256": "5f48b1b0a4c25e418bd3f30d10928e9184de7ffb75aa907b249e49820b1ec384"
     }
   },
   "install": {
