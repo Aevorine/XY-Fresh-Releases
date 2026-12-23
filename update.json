@@ -1,23 +1,23 @@
 {
   "name": "XY Fresh",
-  "version": "1.4.7",
-  "releasedAt": "2026-12-23T16:55:17.228Z",
-  "notes": "- X 浮标新增「选类别…」下拉选择器：打开任意配置话题直接进入其精选搜索，不再只能随机（随机看一个）或按顺序（换一批）轮换；下拉随弹窗话题列表变化自动更新，选中后自动复位，仍走 2.5 秒/次、10 分钟最多 6 次的防封号限速且只做正常 X 站内搜索跳转。\n- 话题搜索页高亮识别更稳健：除匹配搜索词外，记录本次打开的话题与搜索词到 sessionStorage，并在 X 改写搜索 URL（空格/括号规范化）时按「话题名 + min_faves」回退匹配，保证话题条持续显示、当前话题高亮、可直接点其他话题或回首页。\n- 测试：E2E 64/64；新增 AC-05i 验证 X 浮标出现类别下拉（选类别…/美女/女性花样滑冰/科技/摄影/美食/旅行），选择「女性花样滑冰」直接打开含花滑/女单/女子 + filter:media + min_faves:30 + f=top 的搜索；原有 AC-UI-1（YouTube 浮标坐标稳定）仍通过。",
+  "version": "1.4.8",
+  "releasedAt": "2026-12-23T17:05:23.625Z",
+  "notes": "- 工具栏窗口可手动调大小并记住：点击工具栏图标改为打开真正的可拖拽窗口（`chrome.windows.create` type=popup，默认 900×720，无地址栏/标签栏，不再受浏览器 action 弹窗 800×600 固定尺寸限制）。拖动边缘改变宽高、拖动标题栏移动位置，界面自动铺满任意窗口大小（<792px 流式布局、≥1200px 再放大一档、无 600px 高度上限）。\n- 尺寸与位置记忆：窗口变化后 350ms 防抖保存，隐藏/关闭时再存一次，写入 `chrome.storage.local` 的 `windowBounds`（宽、高、left、top）；下次点击工具栏按记忆尺寸和位置恢复；若记忆位置超出当前屏幕，自动只重置位置保留尺寸；存储随固定扩展 ID 在自动更新后继续保留，后续无特殊要求一直沿用。\n- 顶栏右上角 ⤢ 按钮保留「在新标签页全宽全高打开」，用于在当前浏览器窗口内获得更大显示；页面在标签页模式行为不变。工具栏无默认弹窗时后台 `chrome.action.onClicked` 负责打开窗口，`chrome.windows.create` 失败时回退为标签页。\n- 测试：E2E 68/68；新增 AC-15a～d（清单不再有 default_popup、窗口尺寸/位置写入存储、按记忆尺寸创建且 win 模式铺满无高度上限、resize 后自动保存）。",
   "assets": {
     "chromium": {
-      "file": "xy-fresh-1.4.7-chromium.zip",
-      "size": 92160,
-      "sha256": "37fe1aa13392441b9ba1abf3670445848b0bcd1e02b459c03a2b9d37f2b03bd3"
+      "file": "xy-fresh-1.4.8-chromium.zip",
+      "size": 93815,
+      "sha256": "77fd402985ee7dded16fae1dc56d270532827746c974d814e37bcb00e66793da"
     },
     "firefox": {
-      "file": "xy-fresh-1.4.7-firefox.zip",
-      "size": 91939,
-      "sha256": "c0961e98c352d44230bdebdd66de57ca9ccf4fd3cfd66e1f86d6c03a8ea5b629"
+      "file": "xy-fresh-1.4.8-firefox.zip",
+      "size": 93596,
+      "sha256": "86c8366197adfe53fdd13d9fff51b67bee477b2a7e2f8deaa59dbf3d39fee9e4"
     },
     "windows": {
-      "file": "xy-fresh-1.4.7-windows.zip",
-      "size": 200050,
-      "sha256": "3cdaab9841a84a11d938caa4786bd4bbe1b19f40c6d7e442a1985f8d963d1262"
+      "file": "xy-fresh-1.4.8-windows.zip",
+      "size": 203766,
+      "sha256": "b4dc2725e7e42498543cd32fcd70c26557f3ea457a004e8dea3d56a5f5f763b2"
     }
   },
   "install": {
