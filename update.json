@@ -1,23 +1,23 @@
 {
   "name": "XY Fresh",
-  "version": "1.4.0",
-  "releasedAt": "2026-12-23T14:52:45.376Z",
-  "notes": "- YouTube默认不回填已看内容，探索专区最多跨三个主题补充。回填项单独标记。\n- X增加相似长帖折叠，主动换批优先加载新帖，不整页刷新。\n- 导入配置和已看记录一次保存。Windows下载更新避免浏览器下载器，合并并发请求，确认磁盘版本再重载。",
+  "version": "1.4.1",
+  "releasedAt": "2026-12-23T15:52:28.511Z",
+  "notes": "- 修复弹窗过窄：新版 Chrome 会把弹窗里的 `max-width:100vw` 算成弹窗自身宽度，导致弹窗缩到约 300px、统计卡片标题和说明被截成「YouT…」「隐藏…」。现在弹窗固定为 792px 宽（Chrome 弹窗 800px 上限内可用最大宽度，约为原先窄弹窗宽度的 2.7 倍），不再用视口单位参与弹窗尺寸计算。\n- 界面整体放大：基础字号 13→15px、标题 15→17px、数字 20→24px，按钮、卡片内边距、开关与标签点击区域同步放大；窗口与字号叠加后可视内容约是原来窄弹窗的 3 倍。宽屏标签页（≥1000px）仍自动铺满，窄标签页（<792px）由脚本切换为流式铺满。\n- 顶栏新增「在标签页中打开」按钮（四角展开图标，悬停提示+aria-label），需要更大显示时可整页打开。\n- 统计卡片标题与说明改为自动换行、不再省略号截断，三个卡片等高对齐；「隐藏 … · 新内容 … · p95 …ms」在弹窗里完整可读。\n- 测试：新增 AC-14a（792px 下三格统计与说明完整、无截断、无横向溢出、字号 ≥15px、有展开按钮）与 AC-14b（390px 窄标签页无横向溢出），真实弹窗窗口宽度经 Chrome 扩展弹窗实测。",
   "assets": {
     "chromium": {
-      "file": "xy-fresh-1.4.0-chromium.zip",
-      "size": 87482,
-      "sha256": "c015b85f1cac4341dccbe57304228ff6986d9b48b202a66778b9ce481199d4f6"
+      "file": "xy-fresh-1.4.1-chromium.zip",
+      "size": 88109,
+      "sha256": "14f918f61210275804baa447a0914cccca63d55ad689f1c131dd44a3a89555d9"
     },
     "firefox": {
-      "file": "xy-fresh-1.4.0-firefox.zip",
-      "size": 87261,
-      "sha256": "e7a440ead1cb905ddb8ab61078fac7f304cf63739c2a9fa549453c40801cda0e"
+      "file": "xy-fresh-1.4.1-firefox.zip",
+      "size": 87887,
+      "sha256": "fdb2985b2fb52e0171663144175141ac4349f613cb4f0409ab68edcbd8cebf3d"
     },
     "windows": {
-      "file": "xy-fresh-1.4.0-windows.zip",
-      "size": 189841,
-      "sha256": "fac6b82488248e081a9933490b38ad6a04b50a0ecd475c6121c08a2cd8dd9238"
+      "file": "xy-fresh-1.4.1-windows.zip",
+      "size": 191659,
+      "sha256": "4f9c0c66e4cafccdb9c0cd3abc723897592a1f1284802aaff497ba93d15a9d6c"
     }
   },
   "install": {
