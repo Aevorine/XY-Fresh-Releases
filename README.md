@@ -1,8 +1,8 @@
-# XY Fresh · v1.4.6
+# XY Fresh · v1.4.7
 
 YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，折叠相似长帖。支持导入设置与已看记录。可见新内容取决于平台提供的候选。
 
-**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.6/xy-fresh-1.4.6-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.6)
+**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.7/xy-fresh-1.4.7-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.7)
 
 ## 安装
 
@@ -19,12 +19,6 @@ YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，�
 
 ## 本版变化
 
-- X 六个默认话题全部启用精选搜索式，修复换到「摄影」等话题时内容差：每个话题限定正向相关词、只保留含图片/视频的帖子（`filter:media`，科技除外）、设置最低点赞数，并排除回复、纯链接、纯转帖；美女/摄影额外排除 AI 生成绘画。
-  - 美女：写真/摄影/穿搭/时尚/古风/妆容 + `filter:media min_faves:100`
-  - 女性花样滑冰：花滑/女单/女子/女选手/冰舞 + `filter:media min_faves:30`
-  - 科技：科技/人工智能/数码/芯片/机器人 + `min_faves:100`
-  - 摄影：作品/实拍/相机/胶片/风光/人像 + `filter:media min_faves:50`
-  - 美食：探店/做法/食谱/烘焙/家常菜 + `filter:media min_faves:50`
-  - 旅行：攻略/风景/打卡/自驾/人文 + `filter:media min_faves:50`
-- 仍按热门（Top）排序、仅在手动操作时限速跳转（2.5 秒 1 次、10 分钟 6 次），不调用 X API、不自动点赞关注；弹窗可在每行写「显示名 | X搜索词」自行收紧或放宽。
-- 测试：AC-05g 校验六个内置搜索式（含摄影、女性花样滑冰的媒体与点赞门槛），AC-X15a/c 更新为新媒体/点赞阈值；Chromium e2e 63/63。
+- X 浮标新增「选类别…」下拉选择器：打开任意配置话题直接进入其精选搜索，不再只能随机（随机看一个）或按顺序（换一批）轮换；下拉随弹窗话题列表变化自动更新，选中后自动复位，仍走 2.5 秒/次、10 分钟最多 6 次的防封号限速且只做正常 X 站内搜索跳转。
+- 话题搜索页高亮识别更稳健：除匹配搜索词外，记录本次打开的话题与搜索词到 sessionStorage，并在 X 改写搜索 URL（空格/括号规范化）时按「话题名 + min_faves」回退匹配，保证话题条持续显示、当前话题高亮、可直接点其他话题或回首页。
+- 测试：E2E 64/64；新增 AC-05i 验证 X 浮标出现类别下拉（选类别…/美女/女性花样滑冰/科技/摄影/美食/旅行），选择「女性花样滑冰」直接打开含花滑/女单/女子 + filter:media + min_faves:30 + f=top 的搜索；原有 AC-UI-1（YouTube 浮标坐标稳定）仍通过。
