@@ -1,8 +1,8 @@
-# XY Fresh · v1.4.2
+# XY Fresh · v1.4.3
 
 YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，折叠相似长帖。支持导入设置与已看记录。可见新内容取决于平台提供的候选。
 
-**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.2/xy-fresh-1.4.2-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.2)
+**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.3/xy-fresh-1.4.3-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.3)
 
 ## 安装
 
@@ -19,6 +19,6 @@ YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，�
 
 ## 本版变化
 
-- 界面继续放大：字号再放大一档（说明/次要 15px、正文 18px、标题 20px、统计数字 28px），按钮 44px、开关 48×28、卡片与行距同步放大；弹窗仍为 792px（Chrome 800×600 上限），统计卡文字自动换行不截断。
-- 顶栏展开按钮升级为「在独立大窗口中打开」：新开 1280×900 的独立可缩放窗口（可最大化），绕开 Chrome 弹窗 800×600 的硬上限；宽窗口下内容自动铺满，窄窗口自动流式布局。
-- 测试：AC-14a 校验基础字号 ≥18px；新增 AC-14d 校验点击展开按钮打开 1280×900 独立窗口。
+- 取消「独立大窗口」：顶栏展开按钮改为在当前浏览器窗口内新开全宽全高的标签页，不再另开独立窗口；弹窗本体保持 Chrome 允许的最大 800×600（内容 792px、基础字号 18px）。
+- 宽屏再放大一档：标签页宽度 ≥1200px 时整套界面字号与间距再次放大（基础 20px、标题 23px、统计数字 34px、按钮 48px），内容铺满整窗宽度，长宽度都显著增加。
+- 测试：AC-14d 改为校验点击展开按钮在同一浏览器上下文新开标签页（宽 1280、body=1280、无横向溢出、宽屏字号 ≥20px）。
