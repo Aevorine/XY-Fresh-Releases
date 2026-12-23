@@ -1,8 +1,8 @@
-# XY Fresh · v1.4.0
+# XY Fresh · v1.4.1
 
 YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，折叠相似长帖。支持导入设置与已看记录。可见新内容取决于平台提供的候选。
 
-**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.0/xy-fresh-1.4.0-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.0)
+**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.1/xy-fresh-1.4.1-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.1)
 
 ## 安装
 
@@ -19,6 +19,8 @@ YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，�
 
 ## 本版变化
 
-- YouTube默认不回填已看内容，探索专区最多跨三个主题补充。回填项单独标记。
-- X增加相似长帖折叠，主动换批优先加载新帖，不整页刷新。
-- 导入配置和已看记录一次保存。Windows下载更新避免浏览器下载器，合并并发请求，确认磁盘版本再重载。
+- 修复弹窗过窄：新版 Chrome 会把弹窗里的 `max-width:100vw` 算成弹窗自身宽度，导致弹窗缩到约 300px、统计卡片标题和说明被截成「YouT…」「隐藏…」。现在弹窗固定为 792px 宽（Chrome 弹窗 800px 上限内可用最大宽度，约为原先窄弹窗宽度的 2.7 倍），不再用视口单位参与弹窗尺寸计算。
+- 界面整体放大：基础字号 13→15px、标题 15→17px、数字 20→24px，按钮、卡片内边距、开关与标签点击区域同步放大；窗口与字号叠加后可视内容约是原来窄弹窗的 3 倍。宽屏标签页（≥1000px）仍自动铺满，窄标签页（<792px）由脚本切换为流式铺满。
+- 顶栏新增「在标签页中打开」按钮（四角展开图标，悬停提示+aria-label），需要更大显示时可整页打开。
+- 统计卡片标题与说明改为自动换行、不再省略号截断，三个卡片等高对齐；「隐藏 … · 新内容 … · p95 …ms」在弹窗里完整可读。
+- 测试：新增 AC-14a（792px 下三格统计与说明完整、无截断、无横向溢出、字号 ≥15px、有展开按钮）与 AC-14b（390px 窄标签页无横向溢出），真实弹窗窗口宽度经 Chrome 扩展弹窗实测。
