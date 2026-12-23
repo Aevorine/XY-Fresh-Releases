@@ -7,8 +7,8 @@
 ## 下载哪个
 | 浏览器 | 文件 |
 |---|---|
-| Chrome / Edge | `xy-fresh-1.3.0-chromium.zip` |
-| Firefox | `xy-fresh-1.3.0-firefox.zip` |
+| Chrome / Edge | `xy-fresh-1.3.1-chromium.zip` |
+| Firefox | `xy-fresh-1.3.1-firefox.zip` |
 | 机器可读版本信息 | `update.json` |
 
 ## 安装（三步）
@@ -26,35 +26,10 @@
 - **性能**：同步决策 p95 远低于 100ms（200 条实测约 0.3ms）。
 
 ## 更新日志
-## XY Fresh v1.3.0
+## XY Fresh v1.3.1
 
-体验修正与全自动升级：按真实使用反馈继续修复并重构。
-
-### YouTube
-- **刷新必换类**：记录上次主题并与主世界钩子共用；刷新时即使 YouTube 恢复了上次主题，也会自动切到下一个不同类别。
-- **不喜欢**：首页每张卡片右下角新增「不喜欢」按钮，点击立即隐藏并永久记住（只存本机视频ID）；弹窗「数据与更新」可看数量并一键清空；频道页、搜索页不注入。
-- **去掉轮换浮动提示**：不再弹出「换个主题：…」之类文字；「换一批」加 450ms 防抖，快速连点只切一次，按钮定宽不动。
-- **快捷键**：`Alt+Shift+R` 换一批、`Alt+Shift+H` 显示/恢复已隐藏、`Alt+Shift+D` 不喜欢鼠标悬停的视频（输入框打字时不触发）。
-
-### X
-- 换换口味话题条「随机看一个」不再弹浮动提示；支持 `Alt+Shift+R` / `Alt+Shift+H`。
-
-### 全自动更新（无需再执行剩余操作）
-- 扩展固定 ID（manifest `key`）并新增 `nativeMessaging` 权限；后台发现新版本后自动调用本机更新组件 `com.xyfresh.updater` 完成：下载 → SHA-256 校验 → 版本校验 → 备份 → 替换 → 失败回滚，随后扩展自检磁盘版本自动重启。
-- 弹窗更新提示条与更新卡片新增「一键更新」按钮；进程 API 升级为 5。
-- 修复更新器在确定性时间戳 zip 下 robocopy 跳过同大小文件的隐患（复制前刷新源文件时间）。
-
-### 统一控制台
-- 三个脚本合并为 `scripts/XY-Fresh.ps1`（+ 双击启动器 `XY-Fresh.cmd`）：图形界面选浏览器后一键安装/更新/修复/查看状态/卸载；也支持 `-Action install|update|repair|status|uninstall|help` 与 `gui -SelfTest`。
-- 安装时自动写配置、注册每 4 小时计划任务与本机更新组件（HKCU，无需管理员）。
-
-### 界面改版
-- 弹窗全面重设计：近白/炭黑中性底、细线卡片、单一青绿强调色、4 级字号、3 种圆角、150ms 动效；亮暗双主题对比度 ≥4.6:1；窄屏 390px 无横向溢出、宽屏标签页自适应；新增「一键优化」。
-
-### 测试
-- e2e 55/55（新增刷新恢复仍换类、不喜欢 3 项、快捷键 3 项、一键优化、清单检查等）；Firefox 8/8；Edge 3/3；统一控制台 14/14；真实 Chromium 零点击更新 5/5；web-ext lint 0/0/0；ui-audit 0 FAIL。
-
-# Changelog
+- 修复：浏览器安装包 zip 里之前只有扩展文件，解压后找不到 `XY-Fresh.cmd` / `XY-Fresh.ps1`（控制台脚本是 Release 页的另外两个独立资产），按指南「解压后目录里有脚本」操作会扑空。现在 Chromium 与 Firefox 两个 zip 根目录都直接附带 `XY-Fresh.cmd`、`XY-Fresh.ps1`、`INSTALL.md`：下载一个 zip → 解压 → 双击 `XY-Fresh.cmd` 即可打开控制台一键安装/更新，或按 INSTALL.md 手动加载扩展。
+- 提示：不要直接双击 `XY-Fresh.ps1`（Windows 默认会用记事本打开 .ps1），请双击 `XY-Fresh.cmd`。
 
 
 ## 版本策略
