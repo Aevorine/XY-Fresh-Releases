@@ -1,23 +1,23 @@
 {
   "name": "XY Fresh",
-  "version": "1.3.1",
-  "releasedAt": "2026-12-23T10:48:00.091Z",
-  "notes": "- 修复：浏览器安装包 zip 里之前只有扩展文件，解压后找不到 `XY-Fresh.cmd` / `XY-Fresh.ps1`（控制台脚本是 Release 页的另外两个独立资产），按指南「解压后目录里有脚本」操作会扑空。现在 Chromium 与 Firefox 两个 zip 根目录都直接附带 `XY-Fresh.cmd`、`XY-Fresh.ps1`、`INSTALL.md`：下载一个 zip → 解压 → 双击 `XY-Fresh.cmd` 即可打开控制台一键安装/更新，或按 INSTALL.md 手动加载扩展。\r\n- 提示：不要直接双击 `XY-Fresh.ps1`（Windows 默认会用记事本打开 .ps1），请双击 `XY-Fresh.cmd`。",
+  "version": "1.4.0",
+  "releasedAt": "2026-12-23T14:52:45.376Z",
+  "notes": "- YouTube默认不回填已看内容，探索专区最多跨三个主题补充。回填项单独标记。\n- X增加相似长帖折叠，主动换批优先加载新帖，不整页刷新。\n- 导入配置和已看记录一次保存。Windows下载更新避免浏览器下载器，合并并发请求，确认磁盘版本再重载。",
   "assets": {
     "chromium": {
-      "file": "xy-fresh-1.3.1-chromium.zip",
-      "size": 82097,
-      "sha256": "36265056ba54e130fe6e9d5c4df7ade6ae79c4a53c483ce99f463a2349d25ec2"
+      "file": "xy-fresh-1.4.0-chromium.zip",
+      "size": 87482,
+      "sha256": "c015b85f1cac4341dccbe57304228ff6986d9b48b202a66778b9ce481199d4f6"
     },
     "firefox": {
-      "file": "xy-fresh-1.3.1-firefox.zip",
-      "size": 81877,
-      "sha256": "870b0cef6472e6c28d48d38ea6a4b4850ad2deea9a12380ccea44a757bb76478"
+      "file": "xy-fresh-1.4.0-firefox.zip",
+      "size": 87261,
+      "sha256": "e7a440ead1cb905ddb8ab61078fac7f304cf63739c2a9fa549453c40801cda0e"
     },
-    "source": {
-      "file": "xy-fresh-1.3.1-source.zip",
-      "size": 215484,
-      "sha256": "b5b03b3eddfdcca30ce3ec30faccf0a048c4e631aabdd4924bef4f38f3ebf73d"
+    "windows": {
+      "file": "xy-fresh-1.4.0-windows.zip",
+      "size": 189841,
+      "sha256": "fac6b82488248e081a9933490b38ad6a04b50a0ecd475c6121c08a2cd8dd9238"
     }
   },
   "install": {
