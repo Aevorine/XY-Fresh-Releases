@@ -1,7 +1,7 @@
 {
   "name": "XY Fresh",
   "version": "1.1.0",
-  "releasedAt": "2026-12-23T09:30:15.339Z",
+  "releasedAt": "2026-12-23T09:33:21.632Z",
   "notes": "自动更新与升级。\r\n\r\n### 自动更新（Chrome / Edge / Firefox）\r\n- 扩展后台每6小时自动检查新版（读取发布仓库的 `update.json`，只读、无账号），发现新版本时在工具栏图标显示「新」角标，弹窗顶部出现更新提示与对应安装包下载按钮\r\n- 弹窗「数据」页签新增「自动更新与升级」卡片：当前版本、最新版本、最近检查时间、状态，以及「立即检查更新」按钮\r\n- 扩展每分钟检查一次磁盘上的 `manifest.json`：一旦自动更新器把新文件写到磁盘，扩展自动重启切换到新版本，无需手动刷新或重启浏览器\r\n- 权限新增 `alarms`（定时检查用）与只读主机权限 `raw.githubusercontent.com`（读取更新信息）\r\n- 后台接口版本 API 3 → 4\r\n\r\n### Windows 自动更新器（无人值守）\r\n- `xy-fresh-updater.ps1`：从公开 Release 信息读取最新版本 → 按已安装目录选择 Chromium 版或 Firefox 版 → 下载 zip → 校验 SHA-256 → 校验包内 `manifest.json` 版本与关键文件 → 备份当前版本（每个浏览器只留最近1份）→ 替换文件 → 失败自动回滚\r\n- `install-updater-windows.ps1`：注册当前用户计划任务 `XYFresh-AutoUpdate`（登录时 + 每4小时，无需管理员权限）；可指定 Chrome / Edge / Firefox 安装目录，支持 `-Uninstall`\r\n- `install-windows.ps1` 解压后默认自动注册更新器（可用 `-NoAutoUpdate` 跳过）\r\n- 新版本发布时自动把 `update.json` 同步到发布仓库主分支，扩展与更新器始终读到最新版本信息",
   "assets": {
     "chromium": {
@@ -16,8 +16,8 @@
     },
     "source": {
       "file": "xy-fresh-1.1.0-source.zip",
-      "size": 167917,
-      "sha256": "45adacb3d4f11057e74a0b70a076ff4b21ef5922c663ebaed1066e6f8571efed"
+      "size": 169931,
+      "sha256": "607c0d62a1562d9760f58e38328c648e85f2a9cf77d9c56fb94f3fd716c1e04a"
     }
   },
   "install": {
