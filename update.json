@@ -1,23 +1,23 @@
 {
   "name": "XY Fresh",
-  "version": "1.4.2",
-  "releasedAt": "2026-12-23T16:21:49.218Z",
-  "notes": "- 界面继续放大：字号再放大一档（说明/次要 15px、正文 18px、标题 20px、统计数字 28px），按钮 44px、开关 48×28、卡片与行距同步放大；弹窗仍为 792px（Chrome 800×600 上限），统计卡文字自动换行不截断。\n- 顶栏展开按钮升级为「在独立大窗口中打开」：新开 1280×900 的独立可缩放窗口（可最大化），绕开 Chrome 弹窗 800×600 的硬上限；宽窗口下内容自动铺满，窄窗口自动流式布局。\n- 测试：AC-14a 校验基础字号 ≥18px；新增 AC-14d 校验点击展开按钮打开 1280×900 独立窗口。",
+  "version": "1.4.3",
+  "releasedAt": "2026-12-23T16:28:47.291Z",
+  "notes": "- 取消「独立大窗口」：顶栏展开按钮改为在当前浏览器窗口内新开全宽全高的标签页，不再另开独立窗口；弹窗本体保持 Chrome 允许的最大 800×600（内容 792px、基础字号 18px）。\n- 宽屏再放大一档：标签页宽度 ≥1200px 时整套界面字号与间距再次放大（基础 20px、标题 23px、统计数字 34px、按钮 48px），内容铺满整窗宽度，长宽度都显著增加。\n- 测试：AC-14d 改为校验点击展开按钮在同一浏览器上下文新开标签页（宽 1280、body=1280、无横向溢出、宽屏字号 ≥20px）。",
   "assets": {
     "chromium": {
-      "file": "xy-fresh-1.4.2-chromium.zip",
-      "size": 88284,
-      "sha256": "6b5c2178778c1c0fd5e2c2b0eb353344fa3aa72a6ebe78471d41a74212da4621"
+      "file": "xy-fresh-1.4.3-chromium.zip",
+      "size": 88507,
+      "sha256": "fb922f8427ef966beb2d01418467bda4b48c7642032228aafc553568a63f4893"
     },
     "firefox": {
-      "file": "xy-fresh-1.4.2-firefox.zip",
-      "size": 88062,
-      "sha256": "7ca3b7812eddb3259073f6f6e6cc69420743845c5afa0056b57cb031d9add595"
+      "file": "xy-fresh-1.4.3-firefox.zip",
+      "size": 88285,
+      "sha256": "2403858fd5057fe63b35e24587cdc2ae9732760a558c0efd5dbabb72c0e1eb4a"
     },
     "windows": {
-      "file": "xy-fresh-1.4.2-windows.zip",
-      "size": 191630,
-      "sha256": "32b969030f3e594b00815a0bf883699f4d10c45833bcac3dce7f164bf7a4955b"
+      "file": "xy-fresh-1.4.3-windows.zip",
+      "size": 192073,
+      "sha256": "c7219ec79bd4ba17c356444ea52721d735b781a8fb2e7205d0cf67e913c706d2"
     }
   },
   "install": {
