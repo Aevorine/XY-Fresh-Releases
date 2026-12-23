@@ -1,23 +1,23 @@
 {
   "name": "XY Fresh",
-  "version": "1.1.0",
-  "releasedAt": "2026-12-23T09:33:21.632Z",
-  "notes": "自动更新与升级。\r\n\r\n### 自动更新（Chrome / Edge / Firefox）\r\n- 扩展后台每6小时自动检查新版（读取发布仓库的 `update.json`，只读、无账号），发现新版本时在工具栏图标显示「新」角标，弹窗顶部出现更新提示与对应安装包下载按钮\r\n- 弹窗「数据」页签新增「自动更新与升级」卡片：当前版本、最新版本、最近检查时间、状态，以及「立即检查更新」按钮\r\n- 扩展每分钟检查一次磁盘上的 `manifest.json`：一旦自动更新器把新文件写到磁盘，扩展自动重启切换到新版本，无需手动刷新或重启浏览器\r\n- 权限新增 `alarms`（定时检查用）与只读主机权限 `raw.githubusercontent.com`（读取更新信息）\r\n- 后台接口版本 API 3 → 4\r\n\r\n### Windows 自动更新器（无人值守）\r\n- `xy-fresh-updater.ps1`：从公开 Release 信息读取最新版本 → 按已安装目录选择 Chromium 版或 Firefox 版 → 下载 zip → 校验 SHA-256 → 校验包内 `manifest.json` 版本与关键文件 → 备份当前版本（每个浏览器只留最近1份）→ 替换文件 → 失败自动回滚\r\n- `install-updater-windows.ps1`：注册当前用户计划任务 `XYFresh-AutoUpdate`（登录时 + 每4小时，无需管理员权限）；可指定 Chrome / Edge / Firefox 安装目录，支持 `-Uninstall`\r\n- `install-windows.ps1` 解压后默认自动注册更新器（可用 `-NoAutoUpdate` 跳过）\r\n- 新版本发布时自动把 `update.json` 同步到发布仓库主分支，扩展与更新器始终读到最新版本信息",
+  "version": "1.2.0",
+  "releasedAt": "2026-12-23T09:47:02.101Z",
+  "notes": "体验修正：按真实使用反馈修复四个问题。\r\n\r\n### YouTube\r\n- 过滤、隐藏、频道上限、Short、轮换主题、探索专区、浮标只在YouTube**首页**生效；进入博主主页（/@、/channel、/c、/user）、搜索页、观看页、播放列表时不再隐藏任何内容，看过的视频都能看到\r\n- 新增「首页最少可见条数」保底（默认12条）：首页看过的内容被隐藏后，从最久没看过的开始补回显示，保证首页不稀疏、不空白\r\n- 保留原有已看隐藏、已观看隐藏、主题轮换、探索专区与自动补充\r\n\r\n### 浮标（YouTube / X）\r\n- 布局冻结：统计区定宽、两个按钮定宽且顺序固定、胶囊禁止换行、闪烁提示移到胶囊上方独立显示；数字变化或切换「显示已隐藏/恢复隐藏」时按钮坐标完全不变，不会再误点\r\n\r\n### X\r\n- 新增「换换口味」话题条：首页时间线上方显示可点话题（默认：美女、女性花样滑冰、科技、摄影、美食、旅行，可在弹窗X页签编辑），点话题在新标签页打开X该话题的最新内容；「随机看一个」每次轮换下一个话题\r\n- 隐藏与作者配额只作用于X首页时间线；搜索页、个人主页、推文详情页不隐藏任何推文\r\n- 弹窗X页签新增：首页显示话题条开关、话题新标签页打开开关、想看的话题列表\r\n\r\n### 其他\r\n- 设置新增字段：`youtube.minVisible`、`x.topics`、`x.showTopicBar`、`x.topicOpenNewTab`；分享码、预设与导入导出自动兼容\r\n- 测试新增：首页保底、频道页不隐藏、浮标按钮坐标固定、X话题条、X搜索页不隐藏；真实youtube.com验证改为确认搜索页内容完整",
   "assets": {
     "chromium": {
-      "file": "xy-fresh-1.1.0-chromium.zip",
-      "size": 60188,
-      "sha256": "35ca69446590b5acd43ad0d1b0849b16903bb25502c28767ee33617885c0f3f3"
+      "file": "xy-fresh-1.2.0-chromium.zip",
+      "size": 63686,
+      "sha256": "4d8e875dd0989e47876a062df66f9a88041ef0605e10d3bd0796496863d5a135"
     },
     "firefox": {
-      "file": "xy-fresh-1.1.0-firefox.zip",
-      "size": 59960,
-      "sha256": "46fbcc521dd8649a3fe36c2071d6756ed02ef4e32ead3aca83914f977d625e74"
+      "file": "xy-fresh-1.2.0-firefox.zip",
+      "size": 63457,
+      "sha256": "6484e104d4a9ec328d54619c12ed4851ca408758f6d8e6c3e7f7498d9c6fd190"
     },
     "source": {
-      "file": "xy-fresh-1.1.0-source.zip",
-      "size": 169931,
-      "sha256": "607c0d62a1562d9760f58e38328c648e85f2a9cf77d9c56fb94f3fd716c1e04a"
+      "file": "xy-fresh-1.2.0-source.zip",
+      "size": 185819,
+      "sha256": "93dcf7eb344196d0a0060b7c7e39f2f70d591402c9e5bdfbcf877c83d74ebd6d"
     }
   },
   "install": {
