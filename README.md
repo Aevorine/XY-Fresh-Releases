@@ -1,8 +1,8 @@
-# XY Fresh · v1.4.7
+# XY Fresh · v1.4.8
 
 YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，折叠相似长帖。支持导入设置与已看记录。可见新内容取决于平台提供的候选。
 
-**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.7/xy-fresh-1.4.7-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.7)
+**[下载 Windows 完整安装包](https://github.com/Aevorine/XY-Fresh-Releases/releases/download/v1.4.8/xy-fresh-1.4.8-windows.zip)** · [查看全部下载](https://github.com/Aevorine/XY-Fresh-Releases/releases/tag/v1.4.8)
 
 ## 安装
 
@@ -19,6 +19,7 @@ YouTube 首页按已看记录去重，X 首页控制同一作者出现频率，�
 
 ## 本版变化
 
-- X 浮标新增「选类别…」下拉选择器：打开任意配置话题直接进入其精选搜索，不再只能随机（随机看一个）或按顺序（换一批）轮换；下拉随弹窗话题列表变化自动更新，选中后自动复位，仍走 2.5 秒/次、10 分钟最多 6 次的防封号限速且只做正常 X 站内搜索跳转。
-- 话题搜索页高亮识别更稳健：除匹配搜索词外，记录本次打开的话题与搜索词到 sessionStorage，并在 X 改写搜索 URL（空格/括号规范化）时按「话题名 + min_faves」回退匹配，保证话题条持续显示、当前话题高亮、可直接点其他话题或回首页。
-- 测试：E2E 64/64；新增 AC-05i 验证 X 浮标出现类别下拉（选类别…/美女/女性花样滑冰/科技/摄影/美食/旅行），选择「女性花样滑冰」直接打开含花滑/女单/女子 + filter:media + min_faves:30 + f=top 的搜索；原有 AC-UI-1（YouTube 浮标坐标稳定）仍通过。
+- 工具栏窗口可手动调大小并记住：点击工具栏图标改为打开真正的可拖拽窗口（`chrome.windows.create` type=popup，默认 900×720，无地址栏/标签栏，不再受浏览器 action 弹窗 800×600 固定尺寸限制）。拖动边缘改变宽高、拖动标题栏移动位置，界面自动铺满任意窗口大小（<792px 流式布局、≥1200px 再放大一档、无 600px 高度上限）。
+- 尺寸与位置记忆：窗口变化后 350ms 防抖保存，隐藏/关闭时再存一次，写入 `chrome.storage.local` 的 `windowBounds`（宽、高、left、top）；下次点击工具栏按记忆尺寸和位置恢复；若记忆位置超出当前屏幕，自动只重置位置保留尺寸；存储随固定扩展 ID 在自动更新后继续保留，后续无特殊要求一直沿用。
+- 顶栏右上角 ⤢ 按钮保留「在新标签页全宽全高打开」，用于在当前浏览器窗口内获得更大显示；页面在标签页模式行为不变。工具栏无默认弹窗时后台 `chrome.action.onClicked` 负责打开窗口，`chrome.windows.create` 失败时回退为标签页。
+- 测试：E2E 68/68；新增 AC-15a～d（清单不再有 default_popup、窗口尺寸/位置写入存储、按记忆尺寸创建且 win 模式铺满无高度上限、resize 后自动保存）。
