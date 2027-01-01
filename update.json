@@ -1,23 +1,23 @@
 {
   "name": "XY Fresh",
-  "version": "1.4.8",
-  "releasedAt": "2026-12-23T17:05:23.625Z",
-  "notes": "- 工具栏窗口可手动调大小并记住：点击工具栏图标改为打开真正的可拖拽窗口（`chrome.windows.create` type=popup，默认 900×720，无地址栏/标签栏，不再受浏览器 action 弹窗 800×600 固定尺寸限制）。拖动边缘改变宽高、拖动标题栏移动位置，界面自动铺满任意窗口大小（<792px 流式布局、≥1200px 再放大一档、无 600px 高度上限）。\n- 尺寸与位置记忆：窗口变化后 350ms 防抖保存，隐藏/关闭时再存一次，写入 `chrome.storage.local` 的 `windowBounds`（宽、高、left、top）；下次点击工具栏按记忆尺寸和位置恢复；若记忆位置超出当前屏幕，自动只重置位置保留尺寸；存储随固定扩展 ID 在自动更新后继续保留，后续无特殊要求一直沿用。\n- 顶栏右上角 ⤢ 按钮保留「在新标签页全宽全高打开」，用于在当前浏览器窗口内获得更大显示；页面在标签页模式行为不变。工具栏无默认弹窗时后台 `chrome.action.onClicked` 负责打开窗口，`chrome.windows.create` 失败时回退为标签页。\n- 测试：E2E 68/68；新增 AC-15a～d（清单不再有 default_popup、窗口尺寸/位置写入存储、按记忆尺寸创建且 win 模式铺满无高度上限、resize 后自动保存）。",
+  "version": "1.5.0",
+  "releasedAt": "2027-01-01T06:16:01.761Z",
+  "notes": "- YouTube 首页「新鲜内容」每批最多混合三个探索主题，轮流取未看过的视频。每张卡片标出来源主题。点「换一批」切换组合，某个主题不足时由其他主题补位。\n- X 首页「换换口味」新增「混合看」。一次打开一组话题的热门搜索，支持切换下一组，也能点单个话题。首页或混合搜索页有多个话题匹配时，话题条下会并排显示帖子摘录。实际结果取决于 X 返回的内容。\n- 改进 YouTube 分类加载时机、X 话题条位置、推广标识识别及新帖入口识别。保留现有设置、已读记录和话题跳转限速。",
   "assets": {
     "chromium": {
-      "file": "xy-fresh-1.4.8-chromium.zip",
-      "size": 93815,
-      "sha256": "77fd402985ee7dded16fae1dc56d270532827746c974d814e37bcb00e66793da"
+      "file": "xy-fresh-1.5.0-chromium.zip",
+      "size": 97098,
+      "sha256": "15c9292cb8fac3ddfc89305a27f804327a9fcfcd675c57cb9ed68c2ccd490a65"
     },
     "firefox": {
-      "file": "xy-fresh-1.4.8-firefox.zip",
-      "size": 93596,
-      "sha256": "86c8366197adfe53fdd13d9fff51b67bee477b2a7e2f8deaa59dbf3d39fee9e4"
+      "file": "xy-fresh-1.5.0-firefox.zip",
+      "size": 96878,
+      "sha256": "16a3a49052294565492bc138eb885dc5fcb6ce57f2100abd53914976c3aa8979"
     },
     "windows": {
-      "file": "xy-fresh-1.4.8-windows.zip",
-      "size": 203766,
-      "sha256": "b4dc2725e7e42498543cd32fcd70c26557f3ea457a004e8dea3d56a5f5f763b2"
+      "file": "xy-fresh-1.5.0-windows.zip",
+      "size": 209724,
+      "sha256": "8799dd266b7c942c06a0a24e59004d9cb9df6424ad90ea6067ece0c4468221a0"
     }
   },
   "install": {
